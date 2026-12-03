@@ -1,4 +1,4 @@
-var CACHE = 'maham-simple-v1';
+var CACHE = 'maham-simple-v2';
 var MUSHAF = 'maham-simple-mushaf-v1';
 var ASSETS = [
   './',
