@@ -924,7 +924,7 @@ select.input { width: 100%; appearance: auto; }
             }
             html += '</div><div class="actions">';
             if (target > 1) {
-                html += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="tick" data-id="' + w.id + '">' + (done ? '✅ خلص النهاردة' : '➕ سجّلت (' + (count + 1) + ')') + '</button>';
+                html += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="tick" data-id="' + w.id + '">' + (done ? '✅ خلص النهاردة' : '➕ سجّلت (' + count + ')') + '</button>';
                 if (count > 0) {
                     html += '<button type="button" class="btn btn-soft" data-act="untick" data-id="' + w.id + '">➖ تراجع</button>';
                 }
@@ -1306,7 +1306,7 @@ select.input { width: 100%; appearance: auto; }
             if (done) doneCount++;
             var h = '<article class="task">';
             h += '<div class="taskhead"><span class="dhikrnum">الذكر ' + (idx + 1) + ' من ' + g.items.length + '</span>';
-            h += '<span class="dhikrmeta">' + (it.n > 1 ? 'التكرار: ' + it.n + (n > 0 ? ' — عملت ' + n + ' من ' + it.n : '') : 'بتتقال مرة واحدة') + '</span></div>';
+            h += '<span class="dhikrmeta">' + (it.n > 1 ? 'التكرار: ' + it.n + ' — عملت ' + n + ' من ' + it.n : 'بتتقال مرة واحدة') + '</span></div>';
             h += '<p class="dhikrlabel">' + it.label + '</p>';
             if (it.b) {
                 h += it.b.map(function (bl) {
@@ -1318,7 +1318,7 @@ select.input { width: 100%; appearance: auto; }
                 h += '<p class="dhikrtext">' + esc(it.t) + '</p>';
             }
             if (it.n > 1) {
-                h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ خلص النهاردة' : '➕ قريتها (' + (n + 1) + ' من ' + it.n + ')') + '</button>';
+                h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ خلص النهاردة' : '➕ قريتها (' + n + ' من ' + it.n + ')') + '</button>';
                 if (n > 0) h += '<button type="button" class="btn btn-soft" data-gact="untick" data-key="' + key + '">➖ تراجع واحدة</button>';
             } else {
                 h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ قريته' : 'قريته') + '</button>';
