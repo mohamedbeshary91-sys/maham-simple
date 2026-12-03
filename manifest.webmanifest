@@ -1,0 +1,26 @@
+{
+  "name": "محمد محمود: النسخة البسيطة",
+  "short_name": "النسخة البسيطة",
+  "description": "تطبيق محمد محمود الشخصي: مهام وعادات ويوميات وأذكار (نسخة ثابتة بسيطة)",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f0e1",
+  "theme_color": "#4b5527",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
