@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محمد محمود</title>
+<meta name="theme-color" content="#4b5527">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+    background: #f5f0e1;
+    color: #33301f;
+    font-family: "Segoe UI", "Cairo", Tahoma, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+}
+.wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.hero {
+    background: #4b5527;
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-align: center;
+    color: #f5f0e1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+}
+.hero h1 { margin: 0; font-size: 24px; font-weight: 700; color: #fdfbf3; }
+.hdate { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: #d3cdb1; }
+.hwisdom { margin: 2px 0 0; font-size: 16px; font-weight: 800; color: #f2ecd6; letter-spacing: 0.2px; }
+.count {
+    margin-top: 6px;
+    background: #f5f0e1;
+    color: #4b5527;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 999px;
+    padding: 6px 18px;
+}
+.card {
+    background: #fffdf6;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(75, 85, 39, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.section { margin: 0; font-size: 19px; font-weight: 700; }
+#view-awrad .card { background: #f7f9ef; border: 1px solid #e0e8cd; }
+#view-awrad .section { color: #5c7a3e; }
+.input {
+    font: inherit;
+    font-size: 18px;
+    color: #33301f;
+    background: #f9f5ea;
+    border: 1.5px solid #e2dbc4;
+    border-radius: 14px;
+    padding: 13px 16px;
+    width: 100%;
+    min-height: 52px;
+}
+textarea.input { min-height: 140px; resize: vertical; }
+.input:focus { outline: 2.5px solid #6b7a3a; outline-offset: -1px; }
+.input::placeholder { color: #a9a48e; }
+
+.datepick { display: flex; gap: 8px; flex: 1 1 100%; }
+.datepick .input { flex: 1; min-height: 52px; padding: 10px 8px; font-size: 16px; }
+.subtabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding-bottom: 6px; }
+.subtabs .tab { flex: 0 0 auto; padding: 10px 16px; min-height: 46px; font-size: 16px; }
+.dhikrtext {
+    margin: 0;
+    font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Simplified Arabic', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 2.15;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    color: #2c2a18;
+}
+.dhikrlabel { margin: 0; font-size: 15px; color: #8b866d; font-weight: 700; }
+.qblock { background: #fbf8ee; border: 1.5px solid #e8e1c8; border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+.qtitle { margin: 0 0 2px; font-size: 14px; font-weight: 700; color: #8b866d; }
+.basmala { margin: 0 0 6px; font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Simplified Arabic', serif; font-size: 20px; font-weight: 700; line-height: 2; text-align: center; color: #4b5527; }
+.dhikrnum {
+    display: inline-block;
+    background: #eeead8;
+    color: #4b5527;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 999px;
+    padding: 3px 12px;
+}
+.dhikrbtn { width: 100%; min-height: 58px; font-size: 18px; }
+.gbar { height: 8px; background: #eeead8; border-radius: 999px; overflow: hidden; }
+.gbar > span { display: block; height: 100%; width: 0; background: #4b5527; border-radius: 999px; transition: width 0.3s; }
+.dhikrmeta { font-size: 14px; color: #7a7560; font-weight: 700; }
+.tasbih-btn {
+    font: inherit;
+    width: 100%;
+    min-height: 150px;
+    font-size: 64px;
+    font-weight: 700;
+    border: none;
+    border-radius: 24px;
+    background: #4b5527;
+    color: #fdfbf3;
+    cursor: pointer;
+}
+.tasbih-btn.tasbih-done { background: #2f7a3d; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.chip {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1.5px solid #ddd6ba;
+    background: #eeead8;
+    color: #7a7560;
+    padding: 8px 14px;
+    min-height: 42px;
+    cursor: pointer;
+}
+.chip-on { background: #4b5527; color: #fdfbf3; border-color: #4b5527; }
+.toast {
+    position: fixed;
+    bottom: 96px;
+    right: 16px;
+    left: 16px;
+    margin: 0 auto;
+    max-width: 420px;
+    background: #4b5527;
+    color: #fdfbf3;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 16px;
+    padding: 14px 18px;
+    z-index: 60;
+    box-shadow: 0 6px 24px rgba(75, 85, 39, 0.35);
+}
+.toast-big { background: #2f7a3d; font-size: 20px; padding: 18px 20px; }
+.toast-hide { display: none; }
+.date { max-width: 190px; }
+.num { max-width: 150px; }
+.addrow { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+.addrow .input { flex: 1; min-width: 0; }
+.btn {
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    padding: 12px 18px;
+    min-height: 52px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.btn:disabled { opacity: 0.45; }
+.btn-primary { background: #4b5527; color: #fdfbf3; flex: 1; }
+.btn-small { flex: 0 0 auto; }
+.btn-soft { background: #eeead8; color: #4b5527; border-color: #ddd6ba; }
+.btn-danger { background: #b3382c; color: #fdfbf3; }
+.tabs { display: flex; gap: 10px; }
+.tab {
+    flex: 1;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1.5px solid #ddd6ba;
+    background: #fffdf6;
+    color: #4b5527;
+    padding: 13px 10px;
+    min-height: 52px;
+    cursor: pointer;
+}
+.tab-on { background: #4b5527; color: #fdfbf3; border-color: #4b5527; }
+.empty { margin: 0; font-size: 16px; color: #7a7560; text-align: center; }
+.items { display: flex; flex-direction: column; gap: 14px; }
+.task {
+    background: #fffdf6;
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 10px rgba(75, 85, 39, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.taskhead { display: flex; flex-direction: column; gap: 4px; }
+.taskname { font-size: 20px; font-weight: 700; color: #2c2a18; overflow-wrap: anywhere; }
+.due { font-size: 15px; color: #7a7560; }
+.overdue { color: #b3382c; font-weight: 700; }
+.streak {
+    display: inline-block;
+    background: #eeead8;
+    color: #4b5527;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 999px;
+    padding: 4px 14px;
+}
+.streak-hot { background: #4b5527; color: #fdfbf3; }
+.progress { font-size: 16px; color: #55523c; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions .btn { min-height: 46px; padding: 9px 14px; font-size: 15px; }
+.notes {
+    background: #f2edda;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.note { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid #e0d9c0; }
+.note:last-child { border-bottom: none; padding-bottom: 0; }
+.notetext { font-size: 16px; overflow-wrap: anywhere; }
+.noteat { font-size: 13px; color: #8b866d; }
+.tip-text { margin: 0; font-size: 16px; color: #55523c; }
+.foot { margin: 0; font-size: 13px; color: #8b866d; text-align: center; }
+.navbar {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: #fffdf6;
+    border-top: 1.5px solid #e2dbc4;
+    display: flex;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    gap: 6px;
+    z-index: 50;
+}
+.navbtn {
+    flex: 1;
+    font: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: #7a7560;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 14px;
+    padding: 8px 4px;
+    min-height: 58px;
+    cursor: pointer;
+}
+.navbtn .ic { font-size: 22px; line-height: 1.2; }
+.navbtn.nav-on { background: #4b5527; color: #fdfbf3; }
+.view[hidden] { display: none; }
+
+/* ---------- الختمة: قارئ المصحف ---------- */
+.kstatus { text-align: center; font-weight: 700; color: #4b5527; margin: 4px 0 0; }
+.kdone { text-align: center; font-size: 20px; font-weight: 800; color: #4b5527; margin: 6px 0 12px; line-height: 1.9; }
+.krtop { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.krtop .btn { flex: 0 0 auto; min-height: 44px; }
+.krinfo { flex: 1; text-align: center; font-weight: 700; color: #4b5527; font-size: 14px; line-height: 1.7; }
+.krwrap { background: #fffdf6; border: 1.5px solid #e2dbc4; border-radius: 16px; padding: 6px; }
+.krwrap img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.krnav { display: flex; gap: 10px; margin-top: 10px; }
+.krnav .btn { min-height: 54px; font-size: 17px; flex: 1; }
+.slist { max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; -webkit-overflow-scrolling: touch; }
+.srow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #f9f5ea; border: 1.5px solid #e2dbc4; border-radius: 12px; cursor: pointer; }
+.srow:active { background: #efe9d4; }
+.snum { min-width: 34px; height: 34px; border-radius: 50%; background: #4b5527; color: #fdfbf3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.sname { flex: 1; font-weight: 700; font-size: 17px; }
+.spage { color: #8a8468; font-size: 13px; white-space: nowrap; }
+select.input { width: 100%; appearance: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header class="hero">
+        <h1>أهلاً محمد</h1>
+        <p class="hdate" id="heroDate"></p>
+        <p class="hwisdom">من أضاع الوقت تعرّض للمقت</p>
+    </header>
+
+    <!-- ===================== المهام ===================== -->
+    <div class="view" id="view-tasks">
+        <section class="card" aria-label="مهمة جديدة">
+            <h2 class="section">➕ مهمة جديدة</h2>
+            <input class="input" id="name" type="text" placeholder="اسم المهمة" aria-label="اسم المهمة">
+            <div class="addrow">
+                <div class="datepick" id="duePick" role="group" aria-label="معاد المهمة (اختياري)">
+                    <select class="input" id="dueD" aria-label="اليوم"><option value="">يوم</option></select>
+                    <select class="input" id="dueM" aria-label="الشهر"><option value="">شهر</option></select>
+                    <select class="input" id="dueY" aria-label="السنة"><option value="">سنة</option></select>
+                </div>
+                <button type="button" class="btn btn-primary" id="addBtn">ضيف المهمة</button>
+            </div>
+        </section>
+
+        <nav class="tabs" aria-label="عرض المهام" style="margin-top:18px">
+            <button type="button" class="tab tab-on" id="tabOpen">شغالة (0)</button>
+            <button type="button" class="tab" id="tabDone">خلصت (0)</button>
+        </nav>
+
+        <p class="empty" id="empty" hidden style="margin-top:14px"></p>
+        <div class="items" id="list" style="margin-top:14px"></div>
+    </div>
+
+    <!-- ===================== العادات ===================== -->
+    <div class="view" id="view-habits" hidden>
+        <section class="card" aria-label="عادة جديدة">
+            <h2 class="section">🌱 عادة جديدة</h2>
+            <div class="addrow">
+                <input class="input" id="habitName" type="text" placeholder="اسم العادة، مثال: مشي نص ساعة" aria-label="اسم العادة">
+                <button type="button" class="btn btn-primary" id="habitAdd">ضيف</button>
+            </div>
+            <p class="tip-text">كل يوم تعمل العادة، اضغط "تمت النهاردة". التطبيق بيعدّ الأيام الورا بعضها (السلسلة).</p>
+        </section>
+        <p class="empty" id="habitsEmpty" hidden style="margin-top:14px"></p>
+        <div class="items" id="habitsList" style="margin-top:14px"></div>
+    </div>
+
+    <!-- ===================== اليوميات ===================== -->
+    <div class="view" id="view-journal" hidden>
+        <section class="card" aria-label="يومية النهاردة">
+            <h2 class="section" id="journalTodayTitle">📔 يومية النهاردة</h2>
+            <textarea class="input" id="journalText" placeholder="اكتب اللي حصل النهاردة، اللي حسيته، أو أي حاجة عايز تفتكرها..." aria-label="يومية النهاردة"></textarea>
+            <button type="button" class="btn btn-primary" id="journalSave">احفظ اليومية</button>
+        </section>
+        <p class="empty" id="journalEmpty" hidden style="margin-top:14px"></p>
+        <div class="items" id="journalList" style="margin-top:14px"></div>
+    </div>
+
+    <!-- ===================== الأوراد والأذكار ===================== -->
+    <div class="view" id="view-awrad" hidden>
+        <section class="card" aria-label="ملخص النهاردة" style="margin-bottom:16px">
+            <p class="progress" id="summaryLine" style="text-align:center"></p>
+            <div class="chips" id="summaryChips"></div>
+        </section>
+        <nav class="subtabs" id="awradTabs" aria-label="أقسام الأذكار" style="margin-bottom:16px">
+            <button type="button" class="tab tab-on" data-sub="tasbih">📿 السبحة</button>
+            <button type="button" class="tab" data-sub="sabah">🌅 أذكار الصباح</button>
+            <button type="button" class="tab" data-sub="masaa">🌇 أذكار المساء</button>
+            <button type="button" class="tab" data-sub="sleep">🌙 أذكار النوم</button>
+            <button type="button" class="tab" data-sub="mine">🗒 أورادي</button>
+        </nav>
+
+        <div class="awradsub" id="awradSub-tasbih">
+            <section class="card" aria-label="السبحة">
+                <h2 class="section">📿 السبحة</h2>
+                <button type="button" class="tasbih-btn" id="tasbihTap" aria-label="اضغط للتسبيح">0</button>
+                <p class="progress" id="tasbihProg" style="text-align:center"></p>
+                <div class="addrow">
+                    <input class="input num" id="tasbihTarget" type="number" min="1" inputmode="numeric" aria-label="عدد الهدف">
+                    <button type="button" class="btn btn-soft" id="tasbihSet">حدد الهدف</button>
+                </div>
+                <div class="actions">
+                    <button type="button" class="btn btn-soft" data-tpreset="33">٣٣</button>
+                    <button type="button" class="btn btn-soft" data-tpreset="100">١٠٠</button>
+                    <button type="button" class="btn btn-soft" data-tpreset="1000">١٠٠٠</button>
+                    <button type="button" class="btn btn-danger" id="tasbihReset">🔄 تصفير</button>
+                </div>
+                <p class="tip-text">اضغط على الرقم الكبير مع كل تسبيحة أو ذكر. العداد بيفضل محفوظ لحد ما تصفّره بنفسك من زرار "تصفير".</p>
+            </section>
+        </div>
+
+        <div class="awradsub" id="awradSub-sabah" hidden>
+            <section class="card" aria-label="أذكار الصباح">
+                <h2 class="section">🌅 أذكار الصباح</h2>
+                <p class="progress" id="dhikrProg-sabah"></p>
+                <div class="gbar"><span id="gbar-sabah"></span></div>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-sabah" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-masaa" hidden>
+            <section class="card" aria-label="أذكار المساء">
+                <h2 class="section">🌇 أذكار المساء</h2>
+                <p class="progress" id="dhikrProg-masaa"></p>
+                <div class="gbar"><span id="gbar-masaa"></span></div>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-masaa" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-sleep" hidden>
+            <section class="card" aria-label="أذكار النوم">
+                <h2 class="section">🌙 أذكار النوم</h2>
+                <p class="progress" id="dhikrProg-sleep"></p>
+                <div class="gbar"><span id="gbar-sleep"></span></div>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-sleep" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-mine" hidden>
+        <section class="card" aria-label="ورد جديد">
+            <h2 class="section">📿 ورد أو ذكر جديد</h2>
+            <input class="input" id="wirdName" type="text" placeholder="مثال: الاستغفار، أذكار الصباح، سورة الملك" aria-label="اسم الورد أو الذكر">
+            <div class="addrow">
+                <input class="input num" id="wirdTarget" type="number" min="1" inputmode="numeric" placeholder="العدد" aria-label="العدد اليومي (اختياري)">
+                <button type="button" class="btn btn-primary" id="wirdAdd">ضيف الورد</button>
+            </div>
+            <p class="tip-text">لو الورد ليه عدد يومي اكتبه، ولو مرة واحدة بس في اليوم سيب العدد فاضي. العداد بيرجع من الأول كل يوم.</p>
+        </section>
+            <p class="empty" id="awradEmpty" hidden style="margin-top:14px"></p>
+            <div class="items" id="awradList" style="margin-top:14px"></div>
+    </div>
+
+        </div>
+    </div>
+
+    <!-- ===================== الختمة ===================== -->
+    <div class="view" id="view-khatma" hidden>
+        <div id="khatmaHome">
+            <section class="card" aria-label="ختمة القرآن الكريم">
+                <h2 class="section">📖 ختمة القرآن الكريم</h2>
+                <p class="tip-text">مصحف المدينة النبوية، طبعة مجمع الملك فهد لطباعة المصحف الشريف، 604 صفحات. كل ما تقرأ، التطبيق بيفتكر مكانك ويرجعلك له.</p>
+                <div class="gbar" style="margin:10px 0 6px"><span id="khatmaBar"></span></div>
+                <p class="kstatus" id="khatmaStatus"></p>
+                <div class="addrow" style="margin-top:12px">
+                    <button type="button" class="btn btn-primary" id="khatmaContinue"></button>
+                </div>
+                <div class="addrow" style="margin-top:10px">
+                    <button type="button" class="btn btn-soft" id="khatmaFirst">⏮ ابدأ من أول المصحف</button>
+                </div>
+                <div id="khatmaDone" hidden style="margin-top:14px">
+                    <p class="kdone">ما شاء الله، ختمت المصحف كامل 🎉<br>تقبل الله منك وجعله في ميزان حسناتك.</p>
+                    <button type="button" class="btn btn-primary" id="khatmaNew">🌱 ابدأ ختمة جديدة</button>
+                </div>
+            </section>
+            <section class="card" aria-label="الذهاب إلى مكان في المصحف">
+                <h2 class="section">🔖 روح لأي مكان في المصحف</h2>
+                <div class="addrow">
+                    <select class="input" id="jumpJuz" aria-label="اختيار الجزء"></select>
+                    <input class="input num" id="jumpPage" type="number" min="1" max="604" inputmode="numeric" placeholder="الصفحة" aria-label="رقم الصفحة">
+                </div>
+            </section>
+            <section class="card" aria-label="السور">
+                <h2 class="section">📚 السور</h2>
+                <input class="input" id="surahSearch" type="search" placeholder="ابحث باسم السورة أو رقمها…" aria-label="بحث في السور">
+                <div class="slist" id="surahList"></div>
+            </section>
+            <section class="card" aria-label="القراءة بدون إنترنت">
+                <h2 class="section">⬇️ القراءة من غير نت</h2>
+                <p class="tip-text">حمّل صفحات المصحف كلها مرة واحدة (حوالي 50 ميجا) وهتفضل محفوظة على جهازك، تقرأ منها حتى من غير إنترنت.</p>
+                <div class="gbar" style="margin:10px 0 6px"><span id="dlBar"></span></div>
+                <p class="kstatus" id="dlStatus"></p>
+                <div class="addrow" style="margin-top:10px">
+                    <button type="button" class="btn btn-soft" id="dlAll">⬇️ حمّل المصحف كامل</button>
+                </div>
+            </section>
+        </div>
+        <div id="khatmaReader" hidden>
+            <div class="krtop">
+                <button type="button" class="btn btn-soft" id="krBack">رجوع →</button>
+                <span class="krinfo" id="krInfo"></span>
+            </div>
+            <div class="krwrap">
+                <img id="krImg" alt="صفحة من مصحف المدينة">
+            </div>
+            <div class="krnav">
+                <button type="button" class="btn btn-soft" id="krPrev">السابقة ▶</button>
+                <button type="button" class="btn btn-primary" id="krNext">التالية ◀</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="card" aria-label="نسخة احتياطية">
+        <h2 class="section">نسخة احتياطية</h2>
+        <p class="tip-text">حمّل نسخة من كل بياناتك (مهامك وعاداتك ويومياتك وأذكارك وختمتك) واحتفظ بيها عندك، ورجّعها في أي وقت.</p>
+        <div class="addrow">
+            <button type="button" class="btn btn-soft" id="backupExport">⬇️ حمّل نسخة</button>
+            <button type="button" class="btn btn-soft" id="backupImport">⬆️ رجّع نسخة</button>
+        </div>
+        <input type="file" id="backupFile" accept="application/json,.json" hidden>
+    </section>
+
+    <p class="foot">كل حاجة متخزنة على الجهاز ده بس، ومفيش حاجة بتتبعت لأي حد. لو مسحت بيانات المتصفح، البيانات هتتمسح معاها.</p>
+    <p class="foot">مهامك وعاداتك ويومياتك وأورادك وختمتك، محفوظة على جهازك بس.</p>
+</div>
+
+<nav class="navbar" aria-label="الأقسام">
+    <button type="button" class="navbtn nav-on" data-view="tasks"><span class="ic">✅</span><span>المهام</span></button>
+    <button type="button" class="navbtn" data-view="habits"><span class="ic">🌱</span><span>العادات</span></button>
+    <button type="button" class="navbtn" data-view="journal"><span class="ic">📔</span><span>اليوميات</span></button>
+    <button type="button" class="navbtn" data-view="awrad"><span class="ic">📿</span><span>الأذكار</span></button>
+    <button type="button" class="navbtn" data-view="khatma"><span class="ic">📖</span><span>الختمة</span></button>
+</nav>
+
+<script>
+(function () {
+    'use strict';
+
+    // ---------- أدوات مشتركة ----------
+    var el = function (id) { return document.getElementById(id); };
+    function load(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; }
+    }
+    function persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function keyOf(d) {
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day;
+    }
+    function todayKey() { return keyOf(new Date()); }
+    function fmtDay(dateKey) {
+        var p = dateKey.split('-').map(Number);
+        return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(p[0], p[1] - 1, p[2]));
+    }
+    function fmtNoteTime(ts) {
+        return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(ts));
+    }
+    // ---------- التاريخ: ميلادي + هجري، بيتحدثوا لوحدهم كل يوم ----------
+    var HIJRI_FMT = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
+    var dateTimer = null;
+    function renderDate() {
+        var now = new Date();
+        el('heroDate').textContent = HIJRI_FMT.format(now);
+        if (dateTimer) clearTimeout(dateTimer);
+        var next = new Date(now);
+        next.setHours(24, 0, 5, 0);
+        dateTimer = setTimeout(renderDate, next - now);
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) renderDate(); });
+
+    // ---------- صوت قصير لطيف عند الإنجاز ----------
+    var audioCtx = null;
+    function ding() {
+        try {
+            if (navigator.vibrate) navigator.vibrate(30);
+        } catch (e) {}
+        try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            var t = audioCtx.currentTime;
+            [[1318.51, 0, 0.09], [1046.5, 0.09, 0.22]].forEach(function (n) {
+                var o = audioCtx.createOscillator();
+                var g = audioCtx.createGain();
+                o.type = 'triangle';
+                o.frequency.value = n[0];
+                g.gain.setValueAtTime(0.0001, t + n[1]);
+                g.gain.exponentialRampToValueAtTime(0.12, t + n[1] + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + n[2]);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.05);
+            });
+        } catch (e) {}
+    }
+
+    // ---------- رسائل تشجيع قصيرة ----------
+    var toastEl = null;
+    var toastTimer = null;
+    function toast(msg, big) {
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.setAttribute('role', 'status');
+            document.body.appendChild(toastEl);
+        }
+        toastEl.textContent = msg;
+        toastEl.className = big ? 'toast toast-big' : 'toast';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.className = 'toast toast-hide'; }, 2600);
+    }
+    function bigDing() {
+        try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            var t = audioCtx.currentTime;
+            [[659.25, 0, 0.14], [880, 0.12, 0.14], [1174.66, 0.24, 0.3]].forEach(function (n) {
+                var o = audioCtx.createOscillator();
+                var g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.value = n[0];
+                g.gain.setValueAtTime(0.0001, t + n[1]);
+                g.gain.exponentialRampToValueAtTime(0.1, t + n[1] + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + n[2]);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.05);
+            });
+        } catch (e) {}
+    }
+
+    // ---------- التنقل بين الأقسام ----------
+    var currentView = 'tasks';
+    var viewTitles = {
+        tasks: 'مفيش مهام شغالة',
+        habits: 'العادات',
+        journal: 'اليوميات',
+        awrad: 'الأوراد والأذكار',
+        khatma: 'الختمة'
+    };
+    function switchView(v) {
+        currentView = v;
+        ['tasks', 'habits', 'journal', 'awrad', 'khatma'].forEach(function (name) {
+            el('view-' + name).hidden = name !== v;
+        });
+        document.querySelectorAll('.navbtn').forEach(function (b) {
+            b.classList.toggle('nav-on', b.getAttribute('data-view') === v);
+        });
+        window.scrollTo(0, 0);
+        renderAll();
+    }
+    document.querySelectorAll('.navbtn').forEach(function (b) {
+        b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
+    });
+
+    // ===================== المهام =====================
+    var KEY = 'ms.tasks.v1';
+    var tasks = load(KEY, []);
+
+    var tab = 'open';
+    var notesOpenFor = null;
+    var confirmDelete = null;
+
+    var nameInput = el('name');
+    // منتقي تاريخ عربي: ٣ قوائم (يوم/شهر/سنة) عشان متلخبطش في RTL
+    var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    (function fillDuePick() {
+        var dD = el('dueD'), dM = el('dueM'), dY = el('dueY');
+        var i;
+        for (i = 1; i <= 31; i++) dD.options[dD.options.length] = new Option(i, i);
+        AR_MONTHS.forEach(function (nm, i2) { dM.options[dM.options.length] = new Option(nm, i2 + 1); });
+        var yr = new Date().getFullYear();
+        for (i = yr - 2; i <= yr + 3; i++) dY.options[dY.options.length] = new Option(i, i);
+    })();
+    function duePickVal() {
+        var dv = el('dueD').value, mv = el('dueM').value, yv = el('dueY').value;
+        if (!dv || !mv || !yv) return '';
+        return yv + '-' + String(mv).padStart(2, '0') + '-' + String(dv).padStart(2, '0');
+    }
+    function duePickClear() { el('dueD').value = ''; el('dueM').value = ''; el('dueY').value = ''; }
+
+    function saveTasks() { persist(KEY, tasks); }
+
+    function openTasks() {
+        return tasks.filter(function (t) { return !t.done; }).sort(function (a, b) {
+            return (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31') || b.createdAt - a.createdAt;
+        });
+    }
+    function doneTasks() {
+        return tasks.filter(function (t) { return t.done; }).sort(function (a, b) { return b.createdAt - a.createdAt; });
+    }
+
+    function renderTasks() {
+        var open = openTasks();
+        var done = doneTasks();
+        var shown = tab === 'open' ? open : done;
+        var today = todayKey();
+
+        el('tabOpen').textContent = 'شغالة (' + open.length + ')';
+        el('tabDone').textContent = 'خلصت (' + done.length + ')';
+        el('tabOpen').className = tab === 'open' ? 'tab tab-on' : 'tab';
+        el('tabDone').className = tab === 'done' ? 'tab tab-on' : 'tab';
+
+        var empty = el('empty');
+        if (shown.length === 0) {
+            empty.hidden = false;
+            empty.textContent = tab === 'open' ? '🌱 مفيش مهام شغالة. ضيف أول مهمة من فوق.' : 'لسه مفيش مهام خلصت.';
+        } else {
+            empty.hidden = true;
+        }
+
+        var html = shown.map(function (task) {
+            var overdue = !task.done && task.due !== '' && task.due < today;
+            var h = '<article class="task">';
+            h += '<div class="taskhead"><span class="taskname">' + esc(task.name) + '</span>';
+            if (task.due !== '') {
+                h += '<span class="due' + (overdue ? ' overdue' : '') + '">' + (overdue ? '⚠️ متأخرة من ' : '🗓 ') + fmtDay(task.due) + '</span>';
+            }
+            h += '</div><div class="actions">';
+            h += '<button type="button" class="btn btn-soft" data-act="toggle" data-id="' + task.id + '">' + (task.done ? '↩️ رجّعها' : '✅ خلصتها') + '</button>';
+            h += '<button type="button" class="btn btn-soft" data-act="notes" data-id="' + task.id + '">📝 المتابعة (' + task.notes.length + ')</button>';
+            h += '<button type="button" class="btn ' + (confirmDelete === task.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + task.id + '">' + (confirmDelete === task.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
+            h += '</div>';
+            if (notesOpenFor === task.id) {
+                h += '<div class="notes"><div class="addrow">';
+                h += '<input class="input" id="noteInput" type="text" placeholder="ملاحظة متابعة جديدة" aria-label="ملاحظة متابعة جديدة">';
+                h += '<button type="button" class="btn btn-primary btn-small" data-act="addnote" data-id="' + task.id + '">ضيف</button>';
+                h += '</div>';
+                if (task.notes.length === 0) {
+                    h += '<p class="empty">كل مرة ترجع للمهمة دي، سجّل اللي حصل هنا.</p>';
+                }
+                task.notes.forEach(function (note) {
+                    h += '<div class="note"><span class="notetext">' + esc(note.text) + '</span><span class="noteat">' + fmtNoteTime(note.at) + '</span></div>';
+                });
+                h += '</div>';
+            }
+            h += '</article>';
+            return h;
+        }).join('');
+        el('list').innerHTML = html;
+    }
+
+    function addTask() {
+        var trimmed = nameInput.value.trim();
+        if (!trimmed) return;
+        tasks.unshift({ id: 't-' + Date.now(), name: trimmed, due: duePickVal(), done: false, createdAt: Date.now(), notes: [] });
+        nameInput.value = '';
+        duePickClear();
+        saveTasks();
+        renderTasks();
+        ding();
+    }
+
+    el('addBtn').addEventListener('click', addTask);
+    nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') addTask(); });
+    el('tabOpen').addEventListener('click', function () { tab = 'open'; renderTasks(); });
+    el('tabDone').addEventListener('click', function () { tab = 'done'; renderTasks(); });
+
+    el('list').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        var act = btn.getAttribute('data-act');
+        var task = tasks.filter(function (t) { return t.id === id; })[0];
+        if (!task) return;
+        if (act === 'toggle') {
+            task.done = !task.done;
+            if (task.done) ding();
+            saveTasks(); renderTasks();
+        } else if (act === 'notes') {
+            notesOpenFor = notesOpenFor === id ? null : id;
+            renderTasks();
+            var ni = el('noteInput');
+            if (ni) {
+                ni.focus();
+                ni.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') addNote(id); });
+            }
+        } else if (act === 'del') {
+            if (confirmDelete !== id) { confirmDelete = id; renderTasks(); return; }
+            tasks = tasks.filter(function (t) { return t.id !== id; });
+            confirmDelete = null;
+            saveTasks(); renderTasks();
+        } else if (act === 'addnote') {
+            addNote(id);
+        }
+    });
+
+    function addNote(id) {
+        var ni = el('noteInput');
+        if (!ni) return;
+        var trimmed = ni.value.trim();
+        if (!trimmed) return;
+        var task = tasks.filter(function (t) { return t.id === id; })[0];
+        if (!task) return;
+        task.notes.unshift({ text: trimmed, at: Date.now() });
+        saveTasks();
+        notesOpenFor = id;
+        renderTasks();
+    }
+
+    // ===================== العادات =====================
+    var HKEY = 'ms.habits.v1';
+    var habits = load(HKEY, []);
+    var confirmDelHabit = null;
+    function saveHabits() { persist(HKEY, habits); }
+
+    function streakOf(habit) {
+        var s = 0;
+        var d = new Date();
+        if (!habit.checks[todayKey()]) d.setDate(d.getDate() - 1);
+        while (habit.checks[keyOf(d)]) { s++; d.setDate(d.getDate() - 1); }
+        return s;
+    }
+    function streakWord(n) {
+        if (n === 0) return 'السلسلة: لسه صفر';
+        if (n === 1) return '🔥 يوم واحد ورا بعض';
+        if (n === 2) return '🔥 يومين ورا بعض';
+        if (n <= 10) return '🔥 ' + n + ' أيام ورا بعض';
+        return '🔥 ' + n + ' يوم ورا بعض';
+    }
+
+    function renderHabits() {
+        var today = todayKey();
+        var empty = el('habitsEmpty');
+        if (habits.length === 0) {
+            empty.hidden = false;
+            empty.textContent = '🌱 مفيش عادات لسه. ضيف أول عادة من فوق.';
+        } else {
+            empty.hidden = true;
+        }
+        el('habitsList').innerHTML = habits.map(function (h) {
+            var doneToday = !!h.checks[today];
+            var streak = streakOf(h);
+            var html = '<article class="task">';
+            html += '<div class="taskhead"><span class="taskname">' + esc(h.name) + '</span>';
+            html += '<span class="streak' + (streak > 0 ? ' streak-hot' : '') + '">' + streakWord(streak) + '</span></div>';
+            html += '<div class="actions">';
+            html += '<button type="button" class="btn ' + (doneToday ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="check" data-id="' + h.id + '">' + (doneToday ? '✅ تمت النهاردة' : 'عملتها النهاردة') + '</button>';
+            html += '<button type="button" class="btn ' + (confirmDelHabit === h.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + h.id + '">' + (confirmDelHabit === h.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
+            html += '</div></article>';
+            return html;
+        }).join('');
+    }
+
+    el('habitAdd').addEventListener('click', function () {
+        var trimmed = el('habitName').value.trim();
+        if (!trimmed) return;
+        habits.unshift({ id: 'h-' + Date.now(), name: trimmed, checks: {} });
+        el('habitName').value = '';
+        saveHabits();
+        renderHabits();
+        ding();
+    });
+    el('habitName').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('habitAdd').click(); });
+
+    el('habitsList').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        var act = btn.getAttribute('data-act');
+        var h = habits.filter(function (x) { return x.id === id; })[0];
+        if (!h) return;
+        if (act === 'check') {
+            var today = todayKey();
+            if (h.checks[today]) { delete h.checks[today]; } else { h.checks[today] = true; ding(); }
+            saveHabits(); renderHabits();
+        } else if (act === 'del') {
+            if (confirmDelHabit !== id) { confirmDelHabit = id; renderHabits(); return; }
+            habits = habits.filter(function (x) { return x.id !== id; });
+            confirmDelHabit = null;
+            saveHabits(); renderHabits();
+        }
+    });
+
+    // ===================== اليوميات =====================
+    var JKEY = 'ms.journal.v1';
+    var journal = load(JKEY, []);
+    var confirmDelEntry = null;
+    function saveJournal() { persist(JKEY, journal); }
+
+    function renderJournal() {
+        var today = todayKey();
+        el('journalTodayTitle').textContent = '📔 يومية ' + fmtDay(today);
+        var todayEntry = journal.filter(function (j) { return j.date === today; })[0];
+        var ta = el('journalText');
+        if (document.activeElement !== ta) ta.value = todayEntry ? todayEntry.text : '';
+
+        var past = journal.filter(function (j) { return j.date !== today; }).sort(function (a, b) { return b.at - a.at; });
+        var empty = el('journalEmpty');
+        if (past.length === 0) {
+            empty.hidden = false;
+            empty.textContent = 'مفيش يوميات قديمة. أول ما تكتب يومياتك هنا هتتجمع.';
+        } else {
+            empty.hidden = true;
+        }
+        el('journalList').innerHTML = past.map(function (j) {
+            var html = '<article class="task">';
+            html += '<div class="taskhead"><span class="due">🗓 ' + fmtDay(j.date) + '</span></div>';
+            html += '<span class="notetext">' + esc(j.text).replace(/\n/g, '<br>') + '</span>';
+            html += '<div class="actions">';
+            html += '<button type="button" class="btn ' + (confirmDelEntry === j.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + j.id + '">' + (confirmDelEntry === j.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
+            html += '</div></article>';
+            return html;
+        }).join('');
+    }
+
+    el('journalSave').addEventListener('click', function () {
+        var text = el('journalText').value.trim();
+        var today = todayKey();
+        var existing = journal.filter(function (j) { return j.date === today; })[0];
+        if (existing) {
+            if (!text) { journal = journal.filter(function (j) { return j.id !== existing.id; }); }
+            else { existing.text = text; existing.at = Date.now(); }
+        } else if (text) {
+            journal.unshift({ id: 'j-' + Date.now(), date: today, text: text, at: Date.now() });
+        }
+        saveJournal();
+        renderJournal();
+        if (text || existing) ding();
+        el('journalSave').textContent = '✅ اتحفظت';
+        setTimeout(function () { el('journalSave').textContent = 'احفظ اليومية'; }, 1500);
+    });
+
+    el('journalList').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        if (btn.getAttribute('data-act') === 'del') {
+            if (confirmDelEntry !== id) { confirmDelEntry = id; renderJournal(); return; }
+            journal = journal.filter(function (j) { return j.id !== id; });
+            confirmDelEntry = null;
+            saveJournal(); renderJournal();
+        }
+    });
+
+    // ===================== الأوراد والأذكار =====================
+    var WKEY = 'ms.awrad.v1';
+    var awrad = load(WKEY, []);
+    var confirmDelWird = null;
+    function saveAwrad() { persist(WKEY, awrad); }
+
+    function renderAwrad() {
+        var today = todayKey();
+        var empty = el('awradEmpty');
+        if (awrad.length === 0) {
+            empty.hidden = false;
+            empty.textContent = '📿 مفيش أوراد لسه. ضيف أول ورد أو ذكر من فوق.';
+        } else {
+            empty.hidden = true;
+        }
+        el('awradList').innerHTML = awrad.map(function (w) {
+            var target = w.target || 1;
+            var count = w.counts[today] || 0;
+            var done = count >= target;
+            var html = '<article class="task">';
+            html += '<div class="taskhead"><span class="taskname">' + esc(w.name) + '</span>';
+            if (target > 1) {
+                html += '<span class="progress">' + (done ? '✅ ' : '') + 'النهاردة: ' + count + ' من ' + target + '</span>';
+            }
+            html += '</div><div class="actions">';
+            if (target > 1) {
+                html += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="tick" data-id="' + w.id + '">' + (done ? '✅ خلص النهاردة' : '➕ سجّلت (' + (count + 1) + ')') + '</button>';
+                if (count > 0) {
+                    html += '<button type="button" class="btn btn-soft" data-act="untick" data-id="' + w.id + '">➖ تراجع</button>';
+                }
+            } else {
+                html += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="tick" data-id="' + w.id + '">' + (done ? '✅ تم النهاردة' : 'قريته النهاردة') + '</button>';
+            }
+            html += '<button type="button" class="btn ' + (confirmDelWird === w.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + w.id + '">' + (confirmDelWird === w.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
+            html += '</div></article>';
+            return html;
+        }).join('');
+    }
+
+    el('wirdAdd').addEventListener('click', function () {
+        var trimmed = el('wirdName').value.trim();
+        if (!trimmed) return;
+        var t = parseInt(el('wirdTarget').value, 10);
+        awrad.unshift({ id: 'w-' + Date.now(), name: trimmed, target: (t > 0 ? t : 1), counts: {} });
+        el('wirdName').value = '';
+        el('wirdTarget').value = '';
+        saveAwrad();
+        renderAwrad();
+    });
+    el('wirdName').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('wirdAdd').click(); });
+
+    el('awradList').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        var act = btn.getAttribute('data-act');
+        var w = awrad.filter(function (x) { return x.id === id; })[0];
+        if (!w) return;
+        var today = todayKey();
+        var wasMine = groupAchieved('mine');
+        if (act === 'tick') {
+            var target = w.target || 1;
+            if (target > 1) {
+                w.counts[today] = (w.counts[today] || 0) + 1;
+                if (w.counts[today] >= target) ding();
+            } else {
+                if (w.counts[today]) { delete w.counts[today]; } else { w.counts[today] = 1; ding(); }
+            }
+            saveAwrad(); renderAwrad();
+            celebrate('mine', wasMine);
+            if (mineFullyDone()) fullComplete('mine');
+            renderSummary();
+        } else if (act === 'untick') {
+            w.counts[today] = Math.max(0, (w.counts[today] || 0) - 1);
+            if (!w.counts[today]) delete w.counts[today];
+            saveAwrad(); renderAwrad();
+            renderSummary();
+        } else if (act === 'del') {
+            if (confirmDelWird !== id) { confirmDelWird = id; renderAwrad(); return; }
+            awrad = awrad.filter(function (x) { return x.id !== id; });
+            confirmDelWird = null;
+            saveAwrad(); renderAwrad();
+            renderSummary();
+        }
+    });
+
+
+    // ===================== السبحة والأذكار الجاهزة =====================
+    var DHIKR_GROUPS = [
+        {
+                "id": "sabah",
+                "title": "أذكار الصباح",
+                "items": [
+                        {
+                                "label": "آية الكرسي",
+                                "t": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+                                "n": 1
+                        },
+                        {
+                                "label": "سورة الإخلاص والمعوذتين",
+                                "n": 3,
+                                "b":                                 [
+                                        {
+                                                "n": "سورة الإخلاص",
+                                                "t": "بسم الله الرحمن الرحيم\n﴿قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾"
+                                        },
+                                        {
+                                                "n": "سورة الفلق",
+                                                "t": "بسم الله الرحمن الرحيم\n﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾"
+                                        },
+                                        {
+                                                "n": "سورة الناس",
+                                                "t": "بسم الله الرحمن الرحيم\n﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَ النَّاسِ﴾"
+                                        }
+                                ]
+                        },
+                        {
+                                "label": "أصبحنا وأصبح الملك لله",
+                                "t": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم بك أصبحنا وبك أمسينا",
+                                "t": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+                                "n": 1
+                        },
+                        {
+                                "label": "سيد الاستغفار",
+                                "t": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم إني أصبحت أشهدك",
+                                "t": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
+                                "n": 4
+                        },
+                        {
+                                "label": "اللهم ما أصبح بي من نعمة",
+                                "t": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم عافني في بدني",
+                                "t": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+                                "n": 3
+                        },
+                        {
+                                "label": "بسم الله الذي لا يضر",
+                                "t": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+                                "n": 3
+                        },
+                        {
+                                "label": "رضيت بالله ربا",
+                                "t": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً",
+                                "n": 3
+                        }
+                ]
+        },
+        {
+                "id": "masaa",
+                "title": "أذكار المساء",
+                "items": [
+                        {
+                                "label": "آية الكرسي",
+                                "t": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+                                "n": 1
+                        },
+                        {
+                                "label": "سورة الإخلاص والمعوذتين",
+                                "n": 3,
+                                "b":                                 [
+                                        {
+                                                "n": "سورة الإخلاص",
+                                                "t": "بسم الله الرحمن الرحيم\n﴿قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾"
+                                        },
+                                        {
+                                                "n": "سورة الفلق",
+                                                "t": "بسم الله الرحمن الرحيم\n﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾"
+                                        },
+                                        {
+                                                "n": "سورة الناس",
+                                                "t": "بسم الله الرحمن الرحيم\n﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَ النَّاسِ﴾"
+                                        }
+                                ]
+                        },
+                        {
+                                "label": "أمسينا وأمسى الملك لله",
+                                "t": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم بك أمسينا وبك أصبحنا",
+                                "t": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+                                "n": 1
+                        },
+                        {
+                                "label": "سيد الاستغفار",
+                                "t": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم إني أمسيت أشهدك",
+                                "t": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
+                                "n": 4
+                        },
+                        {
+                                "label": "اللهم ما أمسى بي من نعمة",
+                                "t": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم عافني في بدني",
+                                "t": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+                                "n": 3
+                        },
+                        {
+                                "label": "أعوذ بكلمات الله التامات",
+                                "t": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+                                "n": 3
+                        },
+                        {
+                                "label": "بسم الله الذي لا يضر",
+                                "t": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+                                "n": 3
+                        }
+                ]
+        },
+        {
+                "id": "sleep",
+                "title": "أذكار النوم",
+                "items": [
+                        {
+                                "label": "الإخلاص والمعوذتين ثم يمسح جسده",
+                                "t": "يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا فَيَقْرَأُ فِيهِمَا:بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَ النَّاسِ﴾ ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقبَلَ مِنْ جَسَدِهِ",
+                                "n": 3
+                        },
+                        {
+                                "label": "آية الكرسي",
+                                "t": "﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+                                "n": 1
+                        },
+                        {
+                                "label": "خواتيم سورة البقرة",
+                                "t": "﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ\nلاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾",
+                                "n": 1
+                        },
+                        {
+                                "label": "باسمك ربي وضعت جنبي",
+                                "t": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم قني عذابك",
+                                "t": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+                                "n": 1
+                        },
+                        {
+                                "label": "باسمك اللهم أموت وأحيا",
+                                "t": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+                                "n": 1
+                        },
+                        {
+                                "label": "تسبيحات النوم",
+                                "t": "سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ)",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم أسلمت نفسي إليك",
+                                "t": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
+                                "n": 1
+                        }
+                ]
+        }
+];
+
+    // ---------- إنجاز النهاردة: تشجيع على أي بداية واحتفال أكبر بالإتمام ----------
+    var GROUP_META = [
+        { id: 'tasbih', name: 'السبحة' },
+        { id: 'sabah', name: 'أذكار الصباح' },
+        { id: 'masaa', name: 'أذكار المساء' },
+        { id: 'sleep', name: 'أذكار النوم' },
+        { id: 'mine', name: 'أورادي' }
+    ];
+    var MSG_FIRST = {
+        tasbih: '🌟 ما شاء الله! بدأت التسبيح النهاردة',
+        sabah: '☀️ ما شاء الله! بدأت أذكار الصباح',
+        masaa: '🌇 ما شاء الله! بدأت أذكار المساء',
+        sleep: '🌙 ما شاء الله! بدأت أذكار النوم',
+        mine: '📿 برافو عليك! سجلت من أورادك النهاردة'
+    };
+    var MSG_FULL = {
+        tasbih: '🤲 ما شاء الله! كمّلت عدد السبحة كامل',
+        sabah: '🤲 تقبل الله! خلصت أذكار الصباح كلها',
+        masaa: '🤲 تقبل الله! خلصت أذكار المساء كلها',
+        sleep: '🤲 تقبل الله! خلصت أذكار النوم كلها',
+        mine: '🤲 ما شاء الله! خلصت كل أورادك النهاردة'
+    };
+    function groupAchieved(id) {
+        if (id === 'tasbih') return tasbih.count > 0;
+        if (id === 'mine') {
+            var tk = todayKey();
+            return awrad.some(function (w) { return (w.counts[tk] || 0) > 0; });
+        }
+        ensureDhikrToday();
+        return Object.keys(dhikrState.counts).some(function (k) {
+            return k.indexOf(id + ':') === 0 && dhikrState.counts[k] > 0;
+        });
+    }
+    function groupFullyDone(g) {
+        ensureDhikrToday();
+        return g.items.every(function (it, idx) { return (dhikrState.counts[g.id + ':' + idx] || 0) >= it.n; });
+    }
+    function mineFullyDone() {
+        var tk = todayKey();
+        return awrad.length > 0 && awrad.every(function (w) { return (w.counts[tk] || 0) >= (w.target || 1); });
+    }
+    function celebrate(id, wasAchieved) {
+        if (!wasAchieved && groupAchieved(id)) {
+            ding();
+            toast(MSG_FIRST[id], false);
+        }
+    }
+    function fullComplete(id) {
+        bigDing();
+        toast(MSG_FULL[id], true);
+    }
+    function renderSummary() {
+        var doneN = 0;
+        el('summaryChips').innerHTML = GROUP_META.map(function (gm) {
+            var a = groupAchieved(gm.id);
+            if (a) doneN++;
+            return '<button type="button" class="chip' + (a ? ' chip-on' : '') + '" data-chip="' + gm.id + '">' + (a ? '✅ ' : '') + gm.name + '</button>';
+        }).join('');
+        el('summaryLine').textContent = doneN === 5 ? '🏆 ما شاء الله، يومك كامل! 5 من 5' : 'النهاردة: ' + doneN + ' من 5 أقسام';
+    }
+    el('summaryChips').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-chip]');
+        if (b) switchSub(b.getAttribute('data-chip'));
+    });
+
+    // ---------- السبحة ----------
+    var TKEY = 'ms.tasbih.v1';
+    var tasbih = load(TKEY, null) || { count: 0, target: 33 };
+    if (typeof tasbih.count !== 'number') tasbih.count = 0;
+    if (typeof tasbih.target !== 'number') tasbih.target = 33;
+
+    function renderTasbih() {
+        var reached = tasbih.target > 0 && tasbih.count >= tasbih.target;
+        el('tasbihTap').textContent = tasbih.count;
+        el('tasbihTap').className = reached ? 'tasbih-btn tasbih-done' : 'tasbih-btn';
+        if (tasbih.target > 0) {
+            el('tasbihProg').textContent = reached ? '✅ وصلت للهدف (' + tasbih.target + '). تصفّر وابدا من جديد.' : 'الهدف: ' + tasbih.target + ' — فاضل ' + (tasbih.target - tasbih.count);
+        } else {
+            el('tasbihProg').textContent = 'من غير هدف — عدّ براحتك';
+        }
+        var ti = el('tasbihTarget');
+        if (document.activeElement !== ti) ti.value = tasbih.target > 0 ? tasbih.target : '';
+    }
+
+    el('tasbihTap').addEventListener('click', function () {
+        var was = groupAchieved('tasbih');
+        tasbih.count++;
+        if (tasbih.target > 0 && tasbih.count === tasbih.target) ding();
+        persist(TKEY, tasbih);
+        renderTasbih();
+        celebrate('tasbih', was);
+        if (tasbih.target > 0 && tasbih.count === tasbih.target) fullComplete('tasbih');
+        renderSummary();
+    });
+    el('tasbihSet').addEventListener('click', function () {
+        var t = parseInt(el('tasbihTarget').value, 10);
+        if (t > 0) { tasbih.target = t; persist(TKEY, tasbih); renderTasbih(); }
+    });
+    document.querySelectorAll('[data-tpreset]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            tasbih.target = parseInt(b.getAttribute('data-tpreset'), 10);
+            persist(TKEY, tasbih);
+            renderTasbih();
+        });
+    });
+    el('tasbihReset').addEventListener('click', function () {
+        tasbih.count = 0;
+        persist(TKEY, tasbih);
+        renderTasbih();
+        renderSummary();
+    });
+
+    // ---------- مجموعات الأذكار الجاهزة ----------
+    var DGKEY = 'ms.dhikrgroups.v1';
+    var dhikrState = load(DGKEY, null);
+    function ensureDhikrToday() {
+        var tk = todayKey();
+        if (!dhikrState || dhikrState.date !== tk || !dhikrState.counts) {
+            dhikrState = { date: tk, counts: {} };
+            persist(DGKEY, dhikrState);
+        }
+    }
+
+    function renderGroup(g) {
+        ensureDhikrToday();
+        var doneCount = 0;
+        el('dhikr-' + g.id).innerHTML = g.items.map(function (it, idx) {
+            var key = g.id + ':' + idx;
+            var n = dhikrState.counts[key] || 0;
+            var done = n >= it.n;
+            if (done) doneCount++;
+            var h = '<article class="task">';
+            h += '<div class="taskhead"><span class="dhikrnum">الذكر ' + (idx + 1) + ' من ' + g.items.length + '</span>';
+            h += '<span class="dhikrmeta">' + (it.n > 1 ? 'التكرار: ' + it.n + (n > 0 ? ' — عملت ' + n + ' من ' + it.n : '') : 'بتتقال مرة واحدة') + '</span></div>';
+            h += '<p class="dhikrlabel">' + it.label + '</p>';
+            if (it.b) {
+                h += it.b.map(function (bl) {
+                    var bp = bl.t.split('\n');
+                    var bas = bp.shift();
+                    return '<div class="qblock"><p class="qtitle">' + esc(bl.n) + '</p><p class="basmala">' + esc(bas) + '</p><p class="dhikrtext">' + esc(bp.join('\n')) + '</p></div>';
+                }).join('');
+            } else {
+                h += '<p class="dhikrtext">' + esc(it.t) + '</p>';
+            }
+            if (it.n > 1) {
+                h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ خلص النهاردة' : '➕ قريتها (' + (n + 1) + ' من ' + it.n + ')') + '</button>';
+                if (n > 0) h += '<button type="button" class="btn btn-soft" data-gact="untick" data-key="' + key + '">➖ تراجع واحدة</button>';
+            } else {
+                h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ قريته' : 'قريته') + '</button>';
+            }
+            h += '</article>';
+            return h;
+        }).join('');
+        el('dhikrProg-' + g.id).textContent = doneCount === g.items.length ? '✅ خلصت كل الأذكار، تقبل الله' : 'خلصت ' + doneCount + ' من ' + g.items.length + ' أذكار النهاردة';
+        el('gbar-' + g.id).style.width = Math.round(doneCount * 100 / g.items.length) + '%';
+    }
+
+    function renderDhikrGroups() {
+        DHIKR_GROUPS.forEach(renderGroup);
+    }
+
+    DHIKR_GROUPS.forEach(function (g) {
+        el('dhikr-' + g.id).addEventListener('click', function (e) {
+            var btn = e.target.closest('button[data-gact]');
+            if (!btn) return;
+            ensureDhikrToday();
+            var key = btn.getAttribute('data-key');
+            var parts = key.split(':');
+            var grp = DHIKR_GROUPS.filter(function (x) { return x.id === parts[0]; })[0];
+            var item = grp.items[parseInt(parts[1], 10)];
+            var was = groupAchieved(grp.id);
+            var n = dhikrState.counts[key] || 0;
+            if (btn.getAttribute('data-gact') === 'tick') {
+                if (item.n > 1) {
+                    dhikrState.counts[key] = n + 1;
+                    if (n + 1 === item.n) ding();
+                } else {
+                    if (n) { delete dhikrState.counts[key]; } else { dhikrState.counts[key] = 1; ding(); }
+                }
+            } else {
+                n = Math.max(0, n - 1);
+                if (n) dhikrState.counts[key] = n; else delete dhikrState.counts[key];
+            }
+            persist(DGKEY, dhikrState);
+            renderGroup(grp);
+            celebrate(grp.id, was);
+            if (groupFullyDone(grp)) fullComplete(grp.id);
+            renderSummary();
+        });
+    });
+
+    // ---------- التنقل الداخلي في قسم الأذكار ----------
+    var SUBS = ['tasbih', 'sabah', 'masaa', 'sleep', 'mine'];
+    function switchSub(sub) {
+        SUBS.forEach(function (s) {
+            el('awradSub-' + s).hidden = s !== sub;
+        });
+        el('awradTabs').querySelectorAll('.tab').forEach(function (t) {
+            t.classList.toggle('tab-on', t.getAttribute('data-sub') === sub);
+        });
+    }
+    el('awradTabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-sub]');
+        if (btn) switchSub(btn.getAttribute('data-sub'));
+    });
+
+    // ---------- عرض تجريبي للتصميم فقط عند #demo ----------
+    if (location.hash.indexOf('#demo') === 0 && tasks.length === 0) {
+        tasks = [
+            { id: 'd1', name: 'ادفع فاتورة الكهربا', due: '2026-12-01', done: false, createdAt: Date.now() - 86400000, notes: [{ text: 'اتصلت بخدمة العملاء، قالوا ادفع من فوري', at: Date.now() - 3600000 }] },
+            { id: 'd2', name: 'اشتري شنطة مدرسية', due: '', done: true, createdAt: Date.now() - 172800000, notes: [] }
+        ];
+        var y = new Date(); y.setDate(y.getDate() - 1);
+        var y2 = new Date(); y2.setDate(y2.getDate() - 2);
+        var checks = {}; checks[todayKey()] = true; checks[keyOf(y)] = true; checks[keyOf(y2)] = true;
+        habits = [{ id: 'h1', name: 'مشي نص ساعة', checks: checks }, { id: 'h2', name: 'قراية ١٠ صفحات', checks: {} }];
+        journal = [{ id: 'j1', date: keyOf(y), text: 'اليوم كان طويل بس خلصت شغل كتير. الحمد لله.', at: Date.now() - 86400000 }];
+        var counts = {}; counts[todayKey()] = 33;
+        awrad = [{ id: 'w1', name: 'الاستغفار', target: 100, counts: counts }, { id: 'w2', name: 'أذكار الصباح', target: 1, counts: {} }];
+    }
+
+
+    // ===================== الختمة: مصحف المدينة =====================
+    var KH_TOTAL = 604;
+    var KH_CACHE = 'maham-simple-mushaf-v1';
+    var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
+    var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
+    var KH_JUZZ = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
+    var kh = load('ms.khatma.v1', null);
+    if (!kh || typeof kh.last !== 'number') kh = { last: 1, max: 1, khatmas: 0, dl: 0 };
+    var khDlRunning = false;
+
+    function khSave() { persist('ms.khatma.v1', kh); }
+    function khUrl(n) { return KH_IMG + ('00' + n).slice(-3) + '.png'; }
+    function khSurahOf(n) {
+        var cur = KH_SURAHS[0];
+        for (var i = 0; i < KH_SURAHS.length; i++) {
+            if (KH_SURAHS[i][2] <= n) cur = KH_SURAHS[i]; else break;
+        }
+        return cur;
+    }
+    function khNorm(t) {
+        return String(t).replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+            .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+            .replace(/\u0649/g, '\u064A')
+            .replace(/\u0629/g, '\u0647');
+    }
+    function khJuzOf(n) {
+        var j = 1;
+        for (var i = 0; i < KH_JUZZ.length; i++) {
+            if (KH_JUZZ[i] <= n) j = i + 1; else break;
+        }
+        return j;
+    }
+    function khGoto(n) {
+        n = Math.round(Number(n) || 1);
+        if (n < 1) n = 1;
+        if (n > KH_TOTAL) n = KH_TOTAL;
+        var wasMax = kh.max;
+        kh.last = n;
+        if (n > kh.max) kh.max = n;
+        khSave();
+        if (n === KH_TOTAL && wasMax < KH_TOTAL) {
+            bigDing();
+            toast('ما شاء الله، وصلت لآخر صفحة في المصحف 🎉', true);
+        }
+        khShowPage();
+    }
+    function khShowPage() {
+        el('khatmaHome').hidden = true;
+        el('khatmaReader').hidden = false;
+        var img = el('krImg');
+        img.src = khUrl(kh.last);
+        img.alt = 'صفحة ' + kh.last + ' من مصحف المدينة';
+        el('krInfo').textContent = 'صفحة ' + kh.last + ' من ' + KH_TOTAL + ' • الجزء ' + khJuzOf(kh.last) + ' • سورة ' + khSurahOf(kh.last)[1];
+        el('krPrev').disabled = kh.last <= 1;
+        el('krNext').disabled = kh.last >= KH_TOTAL;
+        if (kh.last < KH_TOTAL) { var pre = new Image(); pre.src = khUrl(kh.last + 1); }
+        window.scrollTo(0, 0);
+    }
+    function khBack() {
+        el('khatmaReader').hidden = true;
+        el('khatmaHome').hidden = false;
+        renderKhatmaHome();
+        window.scrollTo(0, 0);
+    }
+    function renderKhatmaHome() {
+        var pct = Math.floor(kh.max / KH_TOTAL * 100);
+        el('khatmaBar').style.width = pct + '%';
+        var st = 'وصلت للصفحة ' + kh.max + ' من ' + KH_TOTAL + ' (' + pct + '٪)';
+        if (kh.khatmas > 0) st = 'ختمت المصحف ' + kh.khatmas + (kh.khatmas === 1 ? ' مرة' : kh.khatmas === 2 ? ' مرتين' : ' مرات') + ' 🎉 — ' + st;
+        el('khatmaStatus').textContent = st;
+        var done = kh.max >= KH_TOTAL;
+        el('khatmaDone').hidden = !done;
+        el('khatmaContinue').hidden = done;
+        if (!done) el('khatmaContinue').textContent = '📖 أكمل القراءة من صفحة ' + kh.last;
+        khRenderDl();
+    }
+    function khRenderDl() {
+        el('dlBar').style.width = Math.floor(kh.dl / KH_TOTAL * 100) + '%';
+        el('dlAll').disabled = khDlRunning || kh.dl >= KH_TOTAL;
+        el('dlAll').textContent = khDlRunning ? '⏳ بيحمّل…' : (kh.dl >= KH_TOTAL ? '✅ المصحف كامل على جهازك' : kh.dl > 0 ? '⬇️ كمّل تحميل المصحف' : '⬇️ حمّل المصحف كامل');
+        el('dlStatus').textContent = kh.dl >= KH_TOTAL ? 'كل الصفحات محفوظة، تقدر تقرأ من غير نت ✅' : kh.dl > 0 ? 'اتحمّل ' + kh.dl + ' من ' + KH_TOTAL + ' صفحة' : '';
+    }
+    function khDownloadAll() {
+        if (khDlRunning || kh.dl >= KH_TOTAL) return;
+        khDlRunning = true;
+        khRenderDl();
+        var i = kh.dl + 1;
+        function step() {
+            if (i > KH_TOTAL) {
+                khDlRunning = false;
+                khRenderDl();
+                ding();
+                toast('اتحمّل المصحف كامل ✅', false);
+                return;
+            }
+            fetch(khUrl(i)).then(function (r) {
+                if (!r || !r.ok) throw new Error('net');
+                return caches.open(KH_CACHE).then(function (c) { return c.put(khUrl(i), r); });
+            }).then(function () {
+                kh.dl = i;
+                khSave();
+                if (i % 10 === 0 || i === KH_TOTAL) khRenderDl();
+                i++;
+                step();
+            }).catch(function () {
+                khDlRunning = false;
+                kh.dl = i - 1;
+                khSave();
+                khRenderDl();
+                el('dlStatus').textContent = 'التحميل وقف عند صفحة ' + i + '. اتأكد من النت واضغط الزرار تاني، هيكمل من مكانه.';
+            });
+        }
+        step();
+    }
+
+    (function khInit() {
+        var sl = el('surahList');
+        var sh = '';
+        KH_SURAHS.forEach(function (s2) {
+            sh += '<div class="srow" role="button" tabindex="0" data-page="' + s2[2] + '" data-name="' + esc(s2[1]) + '"><span class="snum">' + s2[0] + '</span><span class="sname">' + esc(s2[1]) + '</span><span class="spage">صفحة ' + s2[2] + '</span></div>';
+        });
+        sl.innerHTML = sh;
+        sl.addEventListener('click', function (e) {
+            var row = e.target.closest('.srow');
+            if (row) khGoto(+row.getAttribute('data-page'));
+        });
+        el('surahSearch').addEventListener('input', function () {
+            var q = khNorm(this.value.replace(/^\s+|\s+$/g, ''));
+            var rows = sl.children;
+            for (var i = 0; i < rows.length; i++) {
+                var nm = khNorm(rows[i].getAttribute('data-name'));
+                var num = rows[i].querySelector('.snum').textContent;
+                rows[i].hidden = q !== '' && nm.indexOf(q) < 0 && num !== q;
+            }
+        });
+        var jj = el('jumpJuz');
+        var hj = '<option value="">🕌 اختار الجزء…</option>';
+        for (var i = 1; i <= 30; i++) hj += '<option value="' + KH_JUZZ[i - 1] + '">الجزء ' + i + '</option>';
+        jj.innerHTML = hj;
+        jj.addEventListener('change', function () { if (this.value) { khGoto(+this.value); this.value = ''; } });
+        el('jumpPage').addEventListener('change', function () { if (this.value) { khGoto(+this.value); this.value = ''; } });
+        el('khatmaContinue').addEventListener('click', function () { khGoto(kh.last); });
+        el('khatmaFirst').addEventListener('click', function () { khGoto(1); });
+        el('khatmaNew').addEventListener('click', function () {
+            kh.khatmas++; kh.last = 1; kh.max = 1; khSave();
+            khGoto(1);
+        });
+        el('krBack').addEventListener('click', khBack);
+        el('krNext').addEventListener('click', function () { khGoto(kh.last + 1); });
+        el('krPrev').addEventListener('click', function () { khGoto(kh.last - 1); });
+        el('krImg').addEventListener('click', function (e) {
+            var r = this.getBoundingClientRect();
+            var x = e.clientX - r.left;
+            if (x < r.width * 0.35) khGoto(kh.last + 1);
+            else if (x > r.width * 0.65) khGoto(kh.last - 1);
+        });
+        el('dlAll').addEventListener('click', khDownloadAll);
+    })();
+
+
+    // ===================== النسخة الاحتياطية =====================
+    var BACKUP_KEYS = ['ms.tasks.v1', 'ms.habits.v1', 'ms.journal.v1', 'ms.awrad.v1', 'ms.tasbih.v1', 'ms.dhikrgroups.v1', 'ms.khatma.v1'];
+    function backupDoExport() {
+        var data = { app: 'maham', backupVersion: 1, at: new Date().toISOString(), data: {} };
+        BACKUP_KEYS.forEach(function (k) {
+            var v = localStorage.getItem(k);
+            if (v !== null) { try { data.data[k] = JSON.parse(v); } catch (e) {} }
+        });
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'maham-backup-' + todayKey() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast('اتحمّلت النسخة الاحتياطية ✅');
+    }
+    function backupDoImport(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+            try {
+                var obj = JSON.parse(reader.result);
+                var data = obj && obj.data ? obj.data : obj;
+                var found = 0;
+                BACKUP_KEYS.forEach(function (k) { if (data && data[k] !== undefined) found++; });
+                if (!found) throw new Error('bad');
+                if (!confirm('رجوع النسخة هيستبدل البيانات الحالية بالنسخة المحفوظة. متأكد؟')) return;
+                BACKUP_KEYS.forEach(function (k) {
+                    if (data[k] !== undefined) localStorage.setItem(k, JSON.stringify(data[k]));
+                });
+                toast('اترجعت النسخة ✅');
+                setTimeout(function () { location.reload(); }, 700);
+            } catch (e) {
+                toast('الملف ده مش نسخة احتياطية صحيحة');
+            }
+        };
+        reader.readAsText(file);
+    }
+    el('backupExport').addEventListener('click', backupDoExport);
+    el('backupImport').addEventListener('click', function () { el('backupFile').click(); });
+    el('backupFile').addEventListener('change', function () {
+        if (this.files && this.files[0]) backupDoImport(this.files[0]);
+        this.value = '';
+    });
+
+    var demoView = location.hash.match(/^#demo-(habits|journal|awrad|khatma)$/);
+
+    function renderAll() {
+        renderTasks();
+        renderHabits();
+        renderJournal();
+        renderAwrad();
+        renderTasbih();
+        renderDhikrGroups();
+        renderSummary();
+        renderKhatmaHome();
+        renderDate();
+    }
+
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+        // عند وصول نسخة جديدة من التطبيق، حدّث الصفحة مرة واحدة تلقائياً
+        var refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (refreshing) return;
+            refreshing = true;
+            location.reload();
+        });
+    }
+
+    renderAll();
+    if (demoView) switchView(demoView[1]);
+})();
+</script>
+</body>
+</html>
